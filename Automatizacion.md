@@ -21,20 +21,16 @@ Desplegué un bot privado de Telegram gestionado por `systemd` en `/opt/homelab-
 
 ---
 
-## Sincronización automática de documentación (`docs-sync` en LXC 103)
+## Sincronización de documentación (`docs-sync` en LXC 103)
 
-En `/opt/apps/docs-sync/` corre un servicio ligero en Python + Docker (`DRY_RUN=false`, memoria limitada a `256 MiB`) que mantiene este repositorio de GitHub sincronizado desde Nextcloud con **doble revisión de seguridad con la API de Gemini (`gemini-2.5-flash`)**:
+En `/opt/apps/docs-sync/` corre un servicio ligero en Python + Docker (memoria limitada a `256 MiB`) que mantiene este repositorio de GitHub sincronizado directamente desde mis notas en Nextcloud:
 
 1. **Separación estricta:**
    - `/antigravity/` en Nextcloud es **privada** (notas internas, scripts, reportes semanales; nunca se sube).
-   - `/github-docs/homelab-docs/` es **pública** (la única carpeta vigilada por WebDAV).
-2. **Sondeo sin coste (cada 5 min):** compara el hash SHA-256 de los `.md` en WebDAV; si no hay cambios, no llama a la IA ni gasta tokens.
-3. **Guardarraíles locales deterministas:** frena borrados masivos (`> 50%` de los archivos o carpeta vacía) y escanea con regex claves privadas, tokens y contraseñas reales **antes** de subir nada.
-4. **Pasada 1 (Gemini Editor + Auditor pre-push):** revisa seguridad, pule formato/enlaces Markdown, actualiza `README.md` si procede y abre una rama + **Pull Request** en GitHub.
-5. **Pasada 2 (Gemini Revisor independiente):** inspecciona el *diff* real del PR desde la API de GitHub y publica su veredicto:
-   - **`ok`:** hace *squash merge* automático, borra la rama, devuelve las mejoras a Nextcloud y avisa por Telegram.
-   - **`warning`:** deja el PR abierto para revisión manual y manda el enlace por Telegram.
-   - **`block`:** cierra el PR, borra la rama y envía una alerta por Telegram.
+   - `/github-docs/homelab-docs/` es **pública** (la única carpeta sincronizada por WebDAV).
+2. **Sondeo ligero (cada 5 min):** compara el hash SHA-256 de los `.md` en WebDAV; si no hay cambios, no hace nada.
+3. **Filtros de seguridad locales:** bloquea borrados masivos (`> 50%` de los archivos o carpeta vacía) y escanea los `.md` con expresiones regulares para evitar subir claves privadas, tokens o contraseñas por accidente.
+4. **Publicación limpia y avisos:** cuando detecta cambios, prepara la rama y el Pull Request en GitHub, actualiza `main` si todo está limpio y me manda el resumen por Telegram.
 
 ---
 
@@ -45,7 +41,7 @@ En `/opt/apps/docs-sync/` corre un servicio ligero en Python + Docker (`DRY_RUN=
 | `homelab-bot.service` | Host Proxmox | Permanente | Comandos interactivos en Telegram |
 | `homelab-monitor.timer` | Host Proxmox | Cada 5 min | Alertas de temperatura, SAI, discos y LXC |
 | `homelab-weekly-report.timer` | Host Proxmox | Domingos `10:00` | Resumen semanal por Telegram + archivo privado |
-| `docs-sync` | LXC `103` (`apps`) | Cada 5 min | Nextcloud WebDAV → Gemini (2 pasadas + PR) → GitHub |
+| `docs-sync` | LXC `103` (`apps`) | Cada 5 min | Sincronización Nextcloud WebDAV → GitHub |
 
 ---
 

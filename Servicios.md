@@ -14,12 +14,12 @@ Aquí tienes el listado de todos los servicios que tengo desplegados en el homel
 
 ## Infraestructura y soporte en la Raspberry Pi
 
-| Componente | Función | Enlace |
+| Componente | Funktion | Enlace |
 |---|---|---|
 | PiVPN | Acceso remoto seguro a la red local mediante VPN | [Raspberry Pi](./RaspberryPi.md) |
 | NUT (`nutdrv_qx` + `upsmon`) | Monitorización del SAI Salicru y apagado automático del UNAS-4 y la Pi | [SAI / UPS](./SAI-UPS.md) |
 | Bot de Telegram + alertas + resumen semanal | Comandos en vivo (`/estado`, `/temp`, `/sai`, `/discos`, `/backups`), monitor cada 5 min y reporte dominical | [Monitorización y automatización](./Automatizacion.md) |
-| `docs-sync` | Sincronización automática Nextcloud → Gemini (2 pasadas + PR) → GitHub | [Monitorización y automatización](./Automatizacion.md) |
+| `docs-sync` | Sincronización automática Nextcloud → GitHub con filtros de seguridad | [Monitorización y automatización](./Automatizacion.md) |
 
 ---
 
