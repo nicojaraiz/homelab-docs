@@ -10,7 +10,7 @@ Vamos a repasar con qué cuento físicamente para este proyecto. Como ya he adel
 
 | Equipo | Rol | Specs clave | Estado |
 |---|---|---|---|
-| Raspberry Pi 5 | Servidor principal / nodo NUT | 8GB RAM, RAID 1 (mirror) en NVMe, Raspberry Pi OS | En uso |
+| Raspberry Pi 5 | Servidor principal / nodo NUT | 8GB RAM, caja Geekworm + HAT doble M.2 (2x NVMe 256GB), Active Cooler oficial | En uso |
 | UNAS-4 (Ubiquiti) | Almacenamiento (NAS) | 4 bahías HDD, 8TB brutos / 4TB usables, RAID 5 | En uso |
 | SAI Salicru | Continuidad eléctrica y apagado seguro | Conexión USB a Raspberry Pi, protocolo Qx (`nutdrv_qx`) | En uso |
 | PC de sobremesa | Estación de trabajo | — | En uso |
@@ -21,21 +21,25 @@ Vamos a repasar con qué cuento físicamente para este proyecto. Como ya he adel
 
 Este es el cerebro de todo el proyecto.
 
-Es una Raspberry Pi 5 con 8GB de RAM, que creo que serán suficientes para mis ideas. Como tener todo en la tarjeta SD me daba miedito (cualquiera que haya perdido una SD de golpe me entiende), le metí un HAT con dos ranuras NVMe M.2, para así montar un RAID en espejo (RAID 1) y tener redundancia de datos en todo momento.
+Es una Raspberry Pi 5 con 8GB de RAM, que creo que serán suficientes para mis ideas. Como tener todo en la tarjeta SD me daba miedito (cualquiera que haya perdido una SD de golpe me entiende), le metí una caja Geekworm y un HAT con dos ranuras NVMe M.2 (`2x 256GB`), manteniendo el disco secundario sincronizado mediante clonado semanal con `rpi-clone` hacia `nvme1n1`.
 
-Aviso: tengo pánico a la pérdida de datos. Por eso este RAID me parecía indispensable antes de meterme en cualquier otra cosa.
+Aviso: tengo pánico a la pérdida de datos. Por eso esta redundancia me parecía indispensable antes de meterme en cualquier otra cosa.
+
+Además, tras notar que la caja se calentaba bastante bajo carga (sobre todo cuando Immich procesa fotos y vídeos), instalé el **Active Cooler oficial de Raspberry Pi 5** (`dtparam=cooling_fan=on`) junto con un **Modo Noche (`00:00–08:00`)** que baja el ventilador al 50% y recorta la CPU de Immich para poder dormir tranquilo sin ruido molesto.
 
 | Campo | Detalle |
 |---|---|
 | Modelo | Raspberry Pi 5 |
-| RAM | 8GB |
-| Sistema operativo | Raspberry Pi OS |
-| Almacenamiento | 2x NVMe M.2 (vía HAT) en RAID 1 |
+| RAM | 8GB (+ 2GB `zram` lz4) |
+| Refrigeración | Active Cooler oficial Raspberry Pi 5 + Modo Noche (`00:00–08:00`) |
+| Caja / expansión | Caja Geekworm + HAT doble M.2 NVMe |
+| Sistema operativo | Debian 12 / Proxmox VE (port ARM64) |
+| Almacenamiento | 2x NVMe M.2 256GB (`nvme0n1` principal, `nvme1n1` clon semanal `rpi-clone`) |
 | Rol | Servidor principal / nodo maestro NUT |
 | Fecha de adquisición | Pendiente |
 
 > [!NOTE]
-> **Pendiente de documentar:** Modelo exacto del HAT y capacidad de los NVMe.
+> **Pendiente de documentar:** Modelo exacto del HAT M.2 y referencia de la caja Geekworm.
 
 ---
 
@@ -78,7 +82,7 @@ Incorporado para evitar sustos durante tormentas y cortes de luz. Se conecta por
 
 ## PC de sobremesa
 
-A nivel homelab no tengo nada más. Mi única forma de trabajar en este proyecto es desde mi PC de sobremesa, ya que no tengo portátil.
+A nivel homelab no tengo nada más. Mi principal forma de trabajar en este proyecto es desde mi PC de sobremesa.
 
 No trabajo de forma constante: voy un poco a sprints. Durante una semana puedo estar como un loco metido en el proyecto, y después lo dejo durante un mes entero. No tengo un ritmo fijo porque quiero hacer esto cuando sienta ganas, y no quiero sentirme anclado a él.
 
@@ -91,5 +95,5 @@ No trabajo de forma constante: voy un poco a sprints. Durante una semana puedo e
 
 ## Notas generales
 
-- Filosofía de hardware: lo justo y necesario, priorizando siempre la redundancia de datos antes que la expansión de servicios.
+- Filosofía de hardware: lo justo y necesario, priorizando siempre la redundancia de datos y la estabilidad térmica antes que la expansión de servicios.
 - Ritmo de trabajo: por sprints, sin constancia fija.
