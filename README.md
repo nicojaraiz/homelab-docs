@@ -25,6 +25,8 @@ No voy a mentir: tengo cosas ya empezadas y no las he documentado, pero bueno, r
   - [Pi-hole](./Pi-hole.md)
   - [Immich](./Immich.md)
   - [Nextcloud](./Nextcloud.md)
+  - [Apps (LXC 103)](./Apps.md)
+  - [Monitorización y automatización](./Automatizacion.md)
 - [Conceptos](./Conceptos.md)
 - [Procedimientos](./Procedimientos.md)
 
@@ -33,15 +35,15 @@ No voy a mentir: tengo cosas ya empezadas y no las he documentado, pero bueno, r
 ## Estado actual
 
 > [!NOTE]
-> Última actualización: noviembre de 2026 — Integración del SAI Salicru con NUT y apagado automático del UNAS-4 por SSH.
+> Última actualización: diciembre de 2026 — Active Cooler + Modo Noche, zram/cgroups, bot de Telegram, LXC 103 (Vaultwarden, Actual Budget, Uptime Kuma, docs-sync), HTTPS privado wildcard (Pi-hole + NPM + DuckDNS DNS-01) y auditoría de fechas en Immich.
 
 | Área | Estado |
 |---|---|
 | Hardware documentado | Completo |
-| Red documentada | Completo |
-| Raspberry Pi documentada | Completo |
+| Red documentada | Completo (incluye HTTPS privado wildcard) |
+| Raspberry Pi documentada | Completo (refrigeración, memoria, backups) |
 | NAS documentado | Completo |
 | SAI / UPS documentado | Completo |
-| Servicios documentados | Completo (Pi-hole, Immich, Nextcloud) |
+| Servicios documentados | Completo (Pi-hole, NPM, Immich, Nextcloud, Vaultwarden, Actual Budget, Uptime Kuma, Telegram, docs-sync) |
 | Conceptos | En progreso |
-| Procedimientos | Pendiente de contenido |
+| Procedimientos | En progreso |

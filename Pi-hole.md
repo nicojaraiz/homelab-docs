@@ -24,17 +24,27 @@ Estuve unos meses usando la lista por defecto de Pi-hole, pero más adelante me 
 | Repositorio | https://github.com/hagezi/dns-blocklists |
 | Entradas (a fecha de consulta) | 228.709 |
 
+## DNS local y actualización a Pi-hole v6
+
+Además de bloquear publicidad, ahora **Pi-hole v6** se encarga también de resolver mis **registros DNS locales** en `/etc/pihole/pihole.toml` (sección `dns.hosts`):
+
+- Todos los subdominios internos `*.ejemplo.duckdns.org` (`vault`, `actual`, `kuma`, `immich`, `nextcloud`, `pihole`, `npm`, `proxmox`) apuntan a **`192.168.1.100`**, donde corre Nginx Proxy Manager.
+- Esto me permite abrir cualquier servicio con **HTTPS válido de Let's Encrypt** dentro de la red local (ver [Red](./Red.md)), sin recordar puertos ni exponer nada a internet.
+- El panel web de Pi-hole escucha en el puerto `8080` para dejar libres los puertos `80/443` a Nginx Proxy Manager.
+
 > [!NOTE]
-> **Configuración DNS:** Pi-hole está configurado como servidor DNS de la red, pero no se utiliza como resolvedor de nombres (no gestiona la resolución de dominios en sí). Su función aquí se limita al filtrado mediante la lista de bloqueo, actuando efectivamente como un adblock a nivel de red.
+> **Doble función:** Pi-hole combina ahora el filtrado DNS de anuncios/rastreadores con la resolución de nombres locales del homelab para el proxy inverso.
 
 ## Resumen
 
 | Campo | Detalle |
 |---|---|
-| Servicio | Pi-hole |
-| Función | Bloqueo de anuncios y rastreadores a nivel de red |
-| Dónde corre | LXC 100 (pinet) en Proxmox |
+| Servicio | Pi-hole v6 |
+| Función | Bloqueo de anuncios/rastreadores y resolución DNS local |
+| Dónde corre | LXC 100 (`pinet`) en Proxmox |
 | Configurado como DNS de la red | Sí |
+| Registros locales (`dns.hosts`) | `*.ejemplo.duckdns.org` → `192.168.1.100` |
+| Panel web interno | Puerto `8080` (proxy HTTPS en `https://pihole.ejemplo.duckdns.org/admin/`) |
 | Lista de bloqueo activa | HaGeZi's Pro DNS Blocklist |
 | Estado | En uso |
 

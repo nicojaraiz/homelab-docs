@@ -26,11 +26,22 @@ La aplicación móvil realiza cada día un escaneo de las imágenes del disposit
 
 Cada usuario cuenta con 200GB de almacenamiento para fotos y vídeos, y tiene permisos para crear carpetas sin problemas.
 
+## Rendimiento, migración desde iCloud y auditoría de fechas
+
+Durante la carga masiva de fotos desde exportaciones de iCloud se aplicaron varias mejoras para mantener la Raspberry Pi estable:
+
+- **Más memoria:** ampliada la RAM del LXC `101` de `2 GiB` a **`3 GiB`** (junto con `2 GiB` de `zram` en el host).
+- **Control térmico nocturno:** en el Modo Noche (`00:00–08:00`), `cpulimit` baja de `2` a `1` para reducir calor y ruido mientras Immich procesa colas de miniaturas o transcodificación (ver [Raspberry Pi](./RaspberryPi.md)).
+- **Subida controlada de ZIPs de iCloud (`immich-pen-upload.py`):** script en Python que procesa los ZIPs pendientes por lotes vigilando la temperatura de la CPU y las colas de trabajos de Immich antes de pasar al siguiente archivo.
+- **Corrección exacta de fechas por SHA-1 (`immich-fix-icloud-dates.py`):** en exportaciones de iCloud divididas en varios ZIPs pueden producirse colisiones de nombres (por ejemplo `IMG_XXXX.MOV` repetidos en distintos paquetes), provocando fechas cruzadas. El script cruza cada archivo por su hash **SHA-1** con el CSV original de su propio ZIP, detectó **`1.286` desajustes (>12 h)** y actualizó `dateTimeOriginal` vía la API de Immich con **`0` errores**.
+
 | Campo | Detalle |
 |---|---|
 | Servicio | Immich |
 | Función | Gestión y backup de fotos y vídeos |
 | Dónde corre | LXC 101 (Proxmox) |
+| Recursos LXC | 2 cores (`cpulimit=1` de noche), 3 GiB RAM, 1.49 GiB swap |
+| Acceso HTTPS local | `https://immich.ejemplo.duckdns.org` (vía NPM) |
 | Almacenamiento de fotos | NAS (UNAS-4), vía NFS |
 | Usuarios | Uno por cada miembro de la familia |
 | Cuota por usuario | 200GB |
